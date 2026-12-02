@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila ConvUnid como una aplicación nativa de macOS en build/ConvUnid.app.
+# Compila ConvUnid para Apple Silicon como build/ConvUnid.app.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -18,20 +18,8 @@ build_arch() {
         "${SOURCES[@]}" -framework AppKit -o "$output"
 }
 
-# Intentar un binario universal (Apple Silicon + Intel). Si el SDK no
-# permite compilar para las dos arquitecturas, se usa la nativa.
-if build_arch arm64 "build/ConvUnid-arm64" 2>/dev/null \
-   && build_arch x86_64 "build/ConvUnid-x86_64" 2>/dev/null; then
-    lipo -create "build/ConvUnid-arm64" "build/ConvUnid-x86_64" -output "$BIN"
-    rm -f "build/ConvUnid-arm64" "build/ConvUnid-x86_64"
-    echo "Binario universal creado."
-else
-    rm -f "build/ConvUnid-arm64" "build/ConvUnid-x86_64"
-    ARCH="$(uname -m)"
-    echo "Compilando para la arquitectura nativa (${ARCH})..."
-    swiftc -O -target "${ARCH}-apple-macos${MIN_OS}" \
-        "${SOURCES[@]}" -framework AppKit -o "$BIN"
-fi
+build_arch arm64 "$BIN"
+echo "Binario ARM64 creado para Apple Silicon."
 
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/ConvUnid.icns "$APP/Contents/Resources/ConvUnid.icns"
