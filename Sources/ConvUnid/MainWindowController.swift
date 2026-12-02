@@ -13,8 +13,8 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
     // La ventana original medía 367 x 256 px. Se escala un poco para que
     // resulte cómoda en pantallas Retina, conservando la distribución.
     private let scale: CGFloat = 1.35
-    private let designHeight: CGFloat = 256
-    private let contentWidth: CGFloat = 600
+    private let designHeight: CGFloat = 280
+    private let contentWidth: CGFloat = 740
     private var contentHeight: CGFloat { designHeight * scale }
 
     private var popup: NSPopUpButton!
@@ -24,6 +24,7 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
     private var stepper: NSStepper!
     private var scientificCheck: NSButton!
     private var clearButton: NSButton!
+    private var gitHubButton: NSButton!
 
     private var magnitudeIndex = 0
     private var lastSourceIndex = 0
@@ -141,6 +142,26 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
                        #selector(showAbout))
         _ = makeButton("Salir", rect(48, 208, 73, 22),
                        #selector(quitApp))
+
+        let logo = NSImageView(frame: rect(442, 98, 100, 68))
+        logo.image = Branding.companyLogo()
+        logo.imageScaling = .scaleProportionallyUpOrDown
+        logo.toolTip = "Núcleo Sepec"
+        content.addSubview(logo)
+
+        gitHubButton = NSButton(title: "",
+                                target: self,
+                                action: #selector(openGitHub))
+        gitHubButton.frame = rect(258, 236, 32, 28)
+        gitHubButton.bezelStyle = .rounded
+        gitHubButton.image = Branding.gitHubIcon()
+            ?? NSImage(systemSymbolName: "chevron.left.forwardslash.chevron.right",
+                       accessibilityDescription: "GitHub")
+        gitHubButton.imagePosition = .imageOnly
+        gitHubButton.imageScaling = .scaleProportionallyUpOrDown
+        gitHubButton.setAccessibilityLabel("Abrir GitHub de Jernel Olart")
+        gitHubButton.toolTip = Branding.gitHubURL.absoluteString
+        content.addSubview(gitHubButton)
     }
 
     @discardableResult
@@ -172,9 +193,9 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
 
         if !window!.setFrameUsingName(Key.frame) {
             window?.center()
-        } else {
-            clampWindowToScreen()
         }
+        window?.setContentSize(NSSize(width: contentWidth, height: contentHeight))
+        clampWindowToScreen()
         window?.setFrameAutosaveName(Key.frame)
     }
 
@@ -307,10 +328,15 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
         NSApp.terminate(nil)
     }
 
+    @objc private func openGitHub() {
+        NSWorkspace.shared.open(Branding.gitHubURL)
+    }
+
     // MARK: - Ventanas auxiliares
 
     @objc func showConstants() {
         if constantsWC == nil { constantsWC = ConstantsWindowController() }
+        constantsWC?.window?.level = window?.level ?? .normal
         constantsWC?.showWindow(nil)
         constantsWC?.window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -320,6 +346,7 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
         if aboutWC == nil {
             aboutWC = AboutWindowController { [weak self] in self?.showHelp() }
         }
+        aboutWC?.window?.level = window?.level ?? .normal
         aboutWC?.showWindow(nil)
         aboutWC?.window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -327,6 +354,7 @@ final class MainWindowController: NSWindowController, NSTextFieldDelegate {
 
     @objc func showHelp() {
         if helpWC == nil { helpWC = HelpWindowController() }
+        helpWC?.window?.level = window?.level ?? .normal
         helpWC?.showWindow(nil)
         helpWC?.window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)

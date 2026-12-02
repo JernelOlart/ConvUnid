@@ -35,6 +35,8 @@ fi
 
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/ConvUnid.icns "$APP/Contents/Resources/ConvUnid.icns"
+cp Resources/ns21r.png "$APP/Contents/Resources/ns21r.png"
+cp Resources/github-mark.svg "$APP/Contents/Resources/github-mark.svg"
 
 # Firma ad-hoc para que macOS permita abrir la app descargada localmente.
 codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true

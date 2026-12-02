@@ -6,7 +6,7 @@ final class AboutWindowController: NSWindowController {
 
     init(onShowHelp: @escaping () -> Void) {
         self.onShowHelp = onShowHelp
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 280),
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 420),
                               styleMask: [.titled, .closable],
                               backing: .buffered,
                               defer: false)
@@ -24,54 +24,87 @@ final class AboutWindowController: NSWindowController {
     private func setupUI() {
         guard let content = window?.contentView else { return }
 
-        let icon = NSImageView(frame: NSRect(x: 28, y: 190, width: 64, height: 64))
-        icon.image = NSApp.applicationIconImage
-        icon.imageScaling = .scaleProportionallyUpOrDown
-        content.addSubview(icon)
+        let logo = NSImageView(frame: NSRect(x: 28, y: 282, width: 180, height: 122))
+        logo.image = Branding.companyLogo() ?? NSApp.applicationIconImage
+        logo.imageScaling = .scaleProportionallyUpOrDown
+        logo.tag = 101
+        content.addSubview(logo)
 
         let title = NSTextField(labelWithString: "ConvUnid")
-        title.frame = NSRect(x: 108, y: 224, width: 320, height: 28)
+        title.frame = NSRect(x: 232, y: 372, width: 340, height: 28)
         title.font = .boldSystemFont(ofSize: 22)
         content.addSubview(title)
 
         let version = NSTextField(labelWithString: "Versión 2.0 para macOS")
-        version.frame = NSRect(x: 108, y: 196, width: 320, height: 20)
+        version.frame = NSRect(x: 232, y: 346, width: 340, height: 20)
         version.font = .systemFont(ofSize: 13)
         content.addSubview(version)
 
+        let description = NSTextField(labelWithString:
+            "Conversión de unidades para ingeniería y ciencias.")
+        description.frame = NSRect(x: 232, y: 320, width: 340, height: 20)
+        description.font = .systemFont(ofSize: 13)
+        content.addSubview(description)
+
+        let separator = NSBox(frame: NSRect(x: 28, y: 264, width: 544, height: 1))
+        separator.boxType = .separator
+        content.addSubview(separator)
+
         let copyright = NSTextField(labelWithString:
             "© 1995–1998 Carlos Castillo. Todos los derechos reservados.")
-        copyright.frame = NSRect(x: 28, y: 158, width: 404, height: 18)
+        copyright.frame = NSRect(x: 28, y: 234, width: 544, height: 18)
         copyright.font = .systemFont(ofSize: 11)
         copyright.textColor = .secondaryLabelColor
         content.addSubview(copyright)
 
-        let description = NSTextField(labelWithString:
-            "Conversión de unidades para ingeniería y ciencias.")
-        description.frame = NSRect(x: 28, y: 128, width: 404, height: 20)
-        description.font = .systemFont(ofSize: 13)
-        content.addSubview(description)
+        let developer = NSTextField(labelWithString:
+            "Adaptación para macOS: Elian Olart · Núcleo Sepec")
+        developer.frame = NSRect(x: 28, y: 204, width: 310, height: 20)
+        developer.font = .systemFont(ofSize: 12)
+        content.addSubview(developer)
+
+        let gitHub = NSButton(title: Branding.gitHubLabel,
+                              target: self,
+                              action: #selector(openGitHub))
+        gitHub.frame = NSRect(x: 336, y: 200, width: 170, height: 24)
+        gitHub.isBordered = false
+        gitHub.font = .systemFont(ofSize: 12)
+        gitHub.contentTintColor = .linkColor
+        gitHub.attributedTitle = NSAttributedString(
+            string: Branding.gitHubLabel,
+            attributes: [
+                .font: NSFont.systemFont(ofSize: 12),
+                .foregroundColor: NSColor.linkColor,
+                .underlineStyle: NSUnderlineStyle.single.rawValue,
+            ])
+        gitHub.toolTip = Branding.gitHubURL.absoluteString
+        gitHub.tag = 102
+        content.addSubview(gitHub)
 
         let note = NSTextField(wrappingLabelWithString:
             "Reimplementación nativa para macOS basada en ConvUnid 2.0 para Windows. "
             + "Se conservan las magnitudes, unidades y factores de la versión original.")
-        note.frame = NSRect(x: 28, y: 76, width: 404, height: 42)
+        note.frame = NSRect(x: 28, y: 120, width: 544, height: 42)
         note.font = .systemFont(ofSize: 11)
         note.textColor = .secondaryLabelColor
         content.addSubview(note)
 
         let helpButton = NSButton(title: "Descripción", target: self,
                                   action: #selector(showHelp))
-        helpButton.frame = NSRect(x: 240, y: 18, width: 110, height: 30)
+        helpButton.frame = NSRect(x: 360, y: 24, width: 110, height: 30)
         helpButton.bezelStyle = .rounded
         content.addSubview(helpButton)
 
         let closeButton = NSButton(title: "Cerrar", target: self,
                                    action: #selector(closeWindow))
-        closeButton.frame = NSRect(x: 358, y: 18, width: 74, height: 30)
+        closeButton.frame = NSRect(x: 478, y: 24, width: 94, height: 30)
         closeButton.bezelStyle = .rounded
         closeButton.keyEquivalent = "\r"
         content.addSubview(closeButton)
+    }
+
+    @objc private func openGitHub() {
+        NSWorkspace.shared.open(Branding.gitHubURL)
     }
 
     @objc private func showHelp() {

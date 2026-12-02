@@ -99,6 +99,21 @@ if CommandLine.arguments.contains("--uitest") {
         problems += 1
     }
 
+    if let aboutWindow = NSApp.windows.first(where: { $0.title == "Acerca de ConvUnid" }),
+       let contentView = aboutWindow.contentView {
+        if firstSubview(of: NSImageView.self, in: contentView)?.image == nil {
+            print("FALLO: no se cargó el logo de Núcleo Sepec.")
+            problems += 1
+        }
+        if !contentView.subviews.contains(where: { $0.tag == 102 }) {
+            print("FALLO: no se encontró el enlace a GitHub.")
+            problems += 1
+        }
+    } else {
+        print("FALLO: no se encontró la ventana Acerca de.")
+        problems += 1
+    }
+
     print("UI: ventana \(Int(content.bounds.width))x\(Int(content.bounds.height)), "
           + "\(content.subviews.count) vistas, \(windowCount) ventanas, "
           + "\(problems) problemas.")

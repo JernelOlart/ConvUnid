@@ -24,6 +24,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         true
     }
 
+    @objc private func openGitHub() {
+        NSWorkspace.shared.open(Branding.gitHubURL)
+    }
+
     private func buildMenu() {
         let mainMenu = NSMenu()
 
@@ -44,6 +48,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                               keyEquivalent: "")
         help.target = mainWindow
         appMenu.addItem(help)
+
+        let gitHub = NSMenuItem(title: "GitHub de Elian Olart",
+                                action: #selector(openGitHub),
+                                keyEquivalent: "")
+        gitHub.target = self
+        appMenu.addItem(gitHub)
 
         appMenu.addItem(.separator())
 

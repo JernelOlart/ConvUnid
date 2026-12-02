@@ -5,7 +5,11 @@ de ingeniería y ciencias de Carlos Castillo (1995–1998). La aplicación origi
 solo existe como `UNIDADES.exe` de 32 bits para Windows; esta versión corre
 directamente en Mac, sin Windows, Wine ni máquinas virtuales.
 
-![icono](Resources/ConvUnid.png)
+<p align="center">
+  <img src="Resources/ConvUnid.png" alt="ConvUnid" width="96">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="Resources/ns21r.png" alt="Núcleo Sepec" width="220">
+</p>
 
 ## Características
 
@@ -17,7 +21,8 @@ directamente en Mac, sin Windows, Wine ni máquinas virtuales.
 - Ventana **siempre visible** (menú `Ver ▸ Siempre visible`, ⌘T).
 - Ventana de **Constantes físicas** con 35 constantes, valores y unidades.
 - Ventana de **Descripción** con la ayuda original en español.
-- **Acerca de** con la atribución al autor original.
+- **Acerca de** con el logo de Núcleo Sepec, la atribución al autor original y el
+  enlace a GitHub de Jernel Olart.
 - Recuerda magnitud, decimales, notación científica, opción siempre visible y
   posición de la ventana entre ejecuciones.
 - Atajos estándar de macOS: ⌘C, ⌘V, ⌘X, ⌘A, ⌘Q.
@@ -112,7 +117,9 @@ Sources/ConvUnid/
   MainWindowController.swift     Ventana principal
   ConstantsWindowController.swift Tabla de constantes
   InfoWindows.swift              Acerca de y Descripción
+  Branding.swift                 Logo de empresa y enlaces
 Resources/ConvUnid.icns          Icono extraído de la versión original
+Resources/ns21r.png              Logo de Núcleo Sepec
 Info.plist                       Metadatos del bundle
 build.sh                         Script de compilación
 UNIDADES.exe                     Binario original de Windows (referencia)
@@ -140,3 +147,9 @@ consistentes:
 - Programa original: **Carlos Castillo**, ConvUnid 2.0, © 1995–1998.
 - Esta reimplementación para macOS conserva la interfaz, los datos y el espíritu
   de la versión original.
+- Adaptación para macOS: **Jernel Olart** — [github.com/JernelOlart](https://github.com/JernelOlart).
+- Empresa: **Núcleo Sepec**.
+
+<p>
+  <img src="Resources/ns21r.png" alt="Núcleo Sepec" width="180">
+</p>
